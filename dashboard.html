@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InExporter - Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icon.png" alt="InExporter" class="brand-icon">
+      <span class="brand-name">InExporter</span>
+    </div>
+    <div id="auth-status" class="auth-badge logged-out">
+      <span class="badge-dot"></span>
+      <span id="auth-text">Comprobando sesión de Instagram...</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left Sidebar: Settings and Action Buttons -->
+    <div class="panel">
+      <div>
+        <h2 class="panel-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          Configuración
+        </h2>
+        <span class="panel-subtitle">Personaliza las tandas para un scraping seguro</span>
+      </div>
+
+      <div class="form-group">
+        <label for="target-username">Nombre de Usuario (IG)</label>
+        <div class="input-wrapper">
+          <span class="input-icon">@</span>
+          <input type="text" id="target-username" placeholder="ej. mi_empresa" required>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="batch-size">Tamaño de Tanda</label>
+          <div class="input-wrapper">
+            <input type="number" id="batch-size" value="50" min="10" max="200" class="has-suffix">
+            <span class="input-suffix">uds</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="batch-delay">Retraso Tanda</label>
+          <div class="input-wrapper">
+            <input type="number" id="batch-delay" value="8" min="2" max="60" class="has-suffix">
+            <span class="input-suffix">seg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="max-limit">Límite de Extracción</label>
+        <div class="input-wrapper">
+          <input type="number" id="max-limit" placeholder="Todos (vacío)" min="1">
+        </div>
+      </div>
+
+      <div class="status-section">
+        <div class="status-header">
+          <span class="status-label">Progreso</span>
+          <span id="progress-percent" class="status-value">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-scraped">0</span>
+            <span class="stat-desc">Extraídos</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-target">0</span>
+            <span class="stat-desc">Total cuenta</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-time">00:00</span>
+            <span class="stat-desc">Tiempo</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-eta">--:--</span>
+            <span class="stat-desc">Restante (Est.)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button id="btn-start" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Iniciar Extracción
+        </button>
+        
+        <div class="grid-2">
+          <button id="btn-pause" class="btn btn-secondary" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            Pausar
+          </button>
+          <button id="btn-stop" class="btn btn-secondary" style="background: rgba(255, 88, 88, 0.1); border-color: rgba(255, 88, 88, 0.2); color: #ff5858;" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="4" width="16" height="16"></rect></svg>
+            Detener
+          </button>
+        </div>
+      </div>
+
+      <!-- Live logs console -->
+      <div>
+        <label>Consola en tiempo real</label>
+        <div class="log-panel" id="log-console">
+          <div class="log-entry"><span class="log-time">[System]</span> InExporter iniciado. Esperando configuración.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Data Table and Export Options -->
+    <div class="results-area">
+      <div class="results-header">
+        <div>
+          <h2>Seguidores Extraídos</h2>
+          <span class="panel-subtitle" id="table-subtitle">Los usuarios aparecerán aquí dinámicamente a medida que se extraigan.</span>
+        </div>
+        <div class="export-group">
+          <button id="btn-dedup" class="btn btn-secondary" style="padding: 10px 16px; font-size: 13px; color: #00f2fe; border-color: rgba(0, 242, 254, 0.2); background: rgba(0, 242, 254, 0.05);" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            Limpiar Duplicados
+          </button>
+          <button id="btn-csv" class="btn btn-secondary" style="padding: 10px 16px; font-size: 13px;" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            CSV
+          </button>
+          <button id="btn-json" class="btn btn-secondary" style="padding: 10px 16px; font-size: 13px;" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table id="followers-table">
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Usuario</th>
+              <th>Instagram ID</th>
+              <th>Privado</th>
+              <th>Verificado</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Dynamic rows or empty state -->
+          </tbody>
+        </table>
+        
+        <div class="empty-state" id="empty-state">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <h3>Sin datos disponibles</h3>
+          <p>Configura las opciones y haz clic en "Iniciar Extracción" para ver la lista de seguidores aquí.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <script src="dashboard.js"></script>
+</body>
+</html>

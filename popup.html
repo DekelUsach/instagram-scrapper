@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>InExporter</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f0c1b 0%, #201335 100%);
+      --text-main: #ffffff;
+      --text-muted: #b3b3b3;
+      --accent: #d62976;
+      --accent-gradient: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+    body {
+      width: 320px;
+      margin: 0;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(214, 41, 118, 0.3);
+      border: 2px solid var(--glass-border);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0;
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+    p {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 8px 0 20px 0;
+      line-height: 1.4;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-gradient);
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(214, 41, 118, 0.4);
+      transition: all 0.3s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(214, 41, 118, 0.6);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .footer {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.3);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-container">
+    <img src="icon.png" alt="InExporter" class="logo">
+    <h1>InExporter</h1>
+    <p>Exporta los seguidores de tu cuenta de Instagram de forma segura en tandas personalizadas.</p>
+  </div>
+  <button id="open-dashboard" class="btn">
+    <span>Abrir Dashboard</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+  </button>
+  <div class="footer">v1.0 • Creado para scraping seguro</div>
+  <script src="popup.js"></script>
+</body>
+</html>
